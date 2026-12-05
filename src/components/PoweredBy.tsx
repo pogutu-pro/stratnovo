@@ -127,17 +127,14 @@ export default function PoweredBy() {
   }, [])
 
   return (
-    <section
-      aria-labelledby="powered-by-heading"
+    <div
       style={{
-        backgroundColor: "#EDE6D8",
-        borderTop: "1px solid #D9D4C9",
-        borderBottom: "1px solid #D9D4C9",
-        padding: "clamp(30px, 4vw, 46px) 0",
+        backgroundColor: "#FFFFFF",
+        padding: "clamp(12px, 2vw, 20px) 0 20px",
       }}
     >
       <Container>
-        <div className="flex items-center gap-3 mb-7 lg:mb-9">
+        <div className="mb-4 flex items-center gap-3 lg:mb-5">
           <div
             className="w-6 h-px flex-shrink-0"
             style={{ backgroundColor: "#68655E" }}
@@ -189,6 +186,6 @@ export default function PoweredBy() {
           </div>
         </div>
       </Container>
-    </section>
+    </div>
   )
 }

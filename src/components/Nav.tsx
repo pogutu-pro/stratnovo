@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react"
-import { Container } from "./ui"
 import stratnovoLogoNav from "../assets/stratnovo-logo-nav.png"
 
 const navLinks = [
@@ -7,29 +6,20 @@ const navLinks = [
   { label: "Products", href: "#products" },
   { label: "Services", href: "#services" },
   { label: "Academy", href: "#academy" },
-  { label: "Properties", href: "#properties" },
-  { label: "About", href: "#about" },
 ]
 
 const mobileLinks = [
   { label: "Products", href: "#products" },
   { label: "Digital Marketing", href: "#services" },
   { label: "ValidBridge Academy", href: "#academy" },
-  { label: "Properties", href: "#properties" },
+  { label: "Properties", href: "#products" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ]
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40)
-    window.addEventListener("scroll", handler, { passive: true })
-    return () => window.removeEventListener("scroll", handler)
-  }, [])
 
   useEffect(() => {
     if (menuOpen) {
@@ -45,17 +35,13 @@ export default function Nav() {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        className="absolute left-1/2 top-0 z-50 w-[calc(100%_-_32px)] max-w-[1280px] -translate-x-1/2 transition-all duration-300 md:top-0 md:w-[calc(100%_-_15vw)]"
         style={{
-          backgroundColor: scrolled
-            ? "rgba(248,247,242,0.96)"
-            : "rgba(248,247,242,0.92)",
-          borderBottom: "1px solid #D9D4C9",
-          backdropFilter: "blur(10px)",
+          backgroundColor: "transparent",
         }}
       >
-        <Container>
-          <div className="flex items-center justify-between h-16 md:h-18">
+        <div className="mx-auto w-full px-2 min-[360px]:px-5 sm:px-8 lg:px-10">
+          <div className="flex h-16 items-center justify-between md:h-18">
             <a
               href="#"
               className="flex items-center gap-2.5 no-underline group"
@@ -80,7 +66,7 @@ export default function Nav() {
             </a>
 
             {/* Desktop nav */}
-            <div className="hidden lg:flex items-center gap-8">
+            <div className="hidden min-[900px]:flex items-center gap-8">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
@@ -93,70 +79,56 @@ export default function Nav() {
               ))}
             </div>
 
-            <div className="hidden lg:flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <a
                 href="#contact"
-                className="font-sans text-sm font-medium px-4 py-2 border transition-all duration-200 hover:bg-charcoal hover:text-porcelain"
+                className="inline-flex min-h-10 items-center justify-center rounded-md bg-orange-primary px-2.5 py-2.5 font-sans text-xs font-semibold text-charcoal no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ee4d16] hover:shadow-[0_6px_16px_rgba(255,90,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 min-[900px]:min-h-11 min-[900px]:px-4 min-[900px]:text-sm"
                 style={{
-                  borderColor: "#171716",
-                  color: "#171716",
-                }}
-                onMouseEnter={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor =
-                    "#171716"
-                  ;(e.currentTarget as HTMLAnchorElement).style.color =
-                    "#F7F5EF"
-                }}
-                onMouseLeave={(e) => {
-                  ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor =
-                    "transparent"
-                  ;(e.currentTarget as HTMLAnchorElement).style.color =
-                    "#171716"
+                  whiteSpace: "nowrap",
                 }}
               >
-                Start a conversation
+                Contact Us
               </a>
+              {/* Mobile hamburger */}
+              <button
+                className="min-[900px]:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 relative"
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Toggle menu"
+              >
+                <span
+                  className="w-6 h-px transition-all duration-300"
+                  style={{
+                    backgroundColor: "#171716",
+                    transform: menuOpen
+                      ? "translateY(5px) rotate(45deg)"
+                      : "none",
+                  }}
+                />
+                <span
+                  className="w-6 h-px transition-all duration-300"
+                  style={{
+                    backgroundColor: "#171716",
+                    opacity: menuOpen ? 0 : 1,
+                  }}
+                />
+                <span
+                  className="w-6 h-px transition-all duration-300"
+                  style={{
+                    backgroundColor: "#171716",
+                    transform: menuOpen
+                      ? "translateY(-5px) rotate(-45deg)"
+                      : "none",
+                  }}
+                />
+              </button>
             </div>
-
-            {/* Mobile hamburger */}
-            <button
-              className="lg:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 relative"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle menu"
-            >
-              <span
-                className="w-6 h-px transition-all duration-300"
-                style={{
-                  backgroundColor: "#171716",
-                  transform: menuOpen
-                    ? "translateY(5px) rotate(45deg)"
-                    : "none",
-                }}
-              />
-              <span
-                className="w-6 h-px transition-all duration-300"
-                style={{
-                  backgroundColor: "#171716",
-                  opacity: menuOpen ? 0 : 1,
-                }}
-              />
-              <span
-                className="w-6 h-px transition-all duration-300"
-                style={{
-                  backgroundColor: "#171716",
-                  transform: menuOpen
-                    ? "translateY(-5px) rotate(-45deg)"
-                    : "none",
-                }}
-              />
-            </button>
           </div>
-        </Container>
+        </div>
       </nav>
 
       {/* Mobile overlay menu */}
       <div
-        className="fixed inset-0 z-40 lg:hidden flex flex-col transition-all duration-400"
+        className="fixed inset-0 z-40 min-[900px]:hidden flex flex-col transition-all duration-400"
         style={{
           backgroundColor: "#F7F5EF",
           opacity: menuOpen ? 1 : 0,

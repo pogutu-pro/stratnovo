@@ -1,14 +1,11 @@
 import Nav from "./components/Nav"
 import Hero from "./components/Hero"
-import PoweredBy from "./components/PoweredBy"
 import Positioning from "./components/Positioning"
-import BusinessAreas from "./components/BusinessAreas"
+import SelectedWork from "./components/SelectedWork"
 import Products from "./components/Products"
 import DigitalMarketing from "./components/DigitalMarketing"
 import Academy from "./components/Academy"
-import RealEstate from "./components/RealEstate"
 import WhatWeBuild from "./components/WhatWeBuild"
-import SelectedWork from "./components/SelectedWork"
 import HowWeWork from "./components/HowWeWork"
 import Technology from "./components/Technology"
 import DarkStatement from "./components/DarkStatement"
@@ -20,15 +17,12 @@ export default function App() {
     <div style={{ backgroundColor: "#F7F5EF" }}>
       <Nav />
       <Hero />
-      <PoweredBy />
       <Positioning />
-      <BusinessAreas />
+      <SelectedWork />
       <Products />
       <DigitalMarketing />
       <Academy />
-      <RealEstate />
       <WhatWeBuild />
-      <SelectedWork />
       <HowWeWork />
       <Technology />
       <DarkStatement />

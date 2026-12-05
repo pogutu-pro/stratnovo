@@ -1,387 +1,114 @@
-import { Highlight } from "./ui"
+import PoweredBy from "./PoweredBy"
 
-const areas = [
-  {
-    num: "01",
-    label: "Build",
-    sub: "Software & digital products",
-    href: "#services",
-  },
-  {
-    num: "02",
-    label: "Grow",
-    sub: "Digital marketing & growth",
-    href: "#services",
-  },
-  { num: "03", label: "Learn", sub: "ValidBridge Academy", href: "#academy" },
-  {
-    num: "04",
-    label: "Live",
-    sub: "Property & real estate",
-    href: "#properties",
-  },
-]
-
-const panels = [
-  {
-    num: "01",
-    area: "Build",
-    sub: "Software & Digital Products",
-    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&h=800&fit=crop&auto=format",
-    alt: "Engineers working on software at workstations",
-  },
-  {
-    num: "02",
-    area: "Grow",
-    sub: "Digital Marketing",
-    img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=900&h=800&fit=crop&auto=format",
-    alt: "Developer laptop displaying software code",
-  },
-  {
-    num: "03",
-    area: "Learn",
-    sub: "ValidBridge Academy",
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&h=800&fit=crop&auto=format",
-    alt: "Professional learning and collaboration around laptop",
-  },
-  {
-    num: "04",
-    area: "Live",
-    sub: "Property & Real Estate",
-    img: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=900&h=800&fit=crop&auto=format",
-    alt: "Contemporary dining and residential property interior",
-  },
-]
-
-function PhotoPanel({ panel }: { panel: typeof panels[0] }) {
+function ScreenAccents() {
   return (
-    <a
-      href={areas.find((a) => a.label === panel.area)?.href ?? "#"}
-      className="group relative block overflow-hidden no-underline h-full"
-      style={{
-        backgroundColor: "#1E1E1C",
-      }}
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-y-0 right-0 h-full w-[30%]"
+      viewBox="0 0 200 300"
+      preserveAspectRatio="none"
     >
-      <img
-        src={panel.img}
-        alt={panel.alt}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-        style={{
-          filter: "grayscale(15%) contrast(1.06)",
-          opacity: 0.78,
-        }}
-      />
-      {/* Warm brand tint overlay */}
-      <div
-        className="absolute inset-0 transition-opacity duration-300 pointer-events-none group-hover:opacity-10"
-        style={{
-          backgroundColor: "#B89A72",
-          mixBlendMode: "multiply",
-          opacity: 0.18,
-        }}
-      />
-      {/* Dark gradient for typography clarity */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to top, rgba(23,23,22,0.85) 0%, rgba(23,23,22,0.18) 50%, rgba(23,23,22,0.35) 100%)",
-        }}
-      />
+      <path d="M200 0h-50L0 150l150 150h50z" fill="#E8E0D2" />
+      <path d="M200 35h-12L98 150l90 115h12z" fill="#FF5A1F" />
+    </svg>
+  )
+}
 
-      {/* Top number indicator for panels 03 & 04 */}
-      {(panel.num === "03" || panel.num === "04") && (
-        <div
-          className="absolute top-4 left-4"
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: "10px",
-            fontWeight: 400,
-            letterSpacing: "0.14em",
-            textTransform: "uppercase",
-            color: "rgba(248,247,242,0.4)",
-          }}
-        >
-          {panel.num}
-        </div>
-      )}
-
-      {/* Bottom text block */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 lg:p-5 flex items-end justify-between">
-        <div>
-          <div
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "9px",
-              fontWeight: 500,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "rgba(248,247,242,0.6)",
-              marginBottom: "3px",
-            }}
-          >
-            {panel.sub}
-          </div>
-          <div
-            style={{
-              fontFamily: "'Instrument Serif', Georgia, serif",
-              fontSize: "clamp(20px, 2.2vw, 28px)",
-              letterSpacing: "-0.01em",
-              color: "rgba(248,247,242,0.95)",
-              lineHeight: 1,
-            }}
-          >
-            {panel.area}
-          </div>
-        </div>
+function DeviceArtwork() {
+  return (
+    <figure
+      aria-label="Digital products shown on a smartphone and desktop display"
+      className="relative mx-auto h-[240px] w-full max-w-[560px] sm:h-[370px] md:h-[380px] xl:ml-[-120px] xl:mr-0 xl:h-[520px] xl:max-w-[680px] xl:w-[calc(100%_+_120px)]"
+    >
+      <div className="absolute right-0 top-[10%] aspect-[1.6] w-[95%] rounded-[14px] bg-[#171716] p-[6px] shadow-[0_22px_42px_rgba(23,23,22,0.19)] ring-1 ring-inset ring-[#4a4944] sm:rounded-[18px] sm:p-[8px]">
         <span
-          className="transition-transform duration-200 group-hover:translate-x-1"
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: "15px",
-            color: "rgba(248,247,242,0.4)",
-            flexShrink: 0,
-          }}
-        >
-          →
-        </span>
+          aria-hidden="true"
+          className="absolute left-1/2 top-[2px] z-10 h-[3px] w-[3px] -translate-x-1/2 rounded-full bg-[#77746e]"
+        />
+        <div className="relative h-full w-full overflow-hidden rounded-[9px] bg-porcelain ring-1 ring-inset ring-black/10 sm:rounded-[12px]">
+          <ScreenAccents />
+          <div className="absolute left-[36%] top-1/2 z-10 w-[60%] -translate-y-1/2 md:left-[32%] md:w-[64%] xl:left-[26%] xl:w-[68%]">
+            <p className="m-0 font-sans text-[clamp(18px,2.2vw,32px)] font-bold leading-[0.98] tracking-[-0.055em] text-charcoal">
+              <span className="block whitespace-nowrap">WE CREATE</span>
+              <span className="mt-[0.1em] block whitespace-nowrap text-muted">
+                WEBSITES
+              </span>
+            </p>
+            <span className="mt-3 block h-[4px] w-[72px] bg-orange-primary sm:mt-4 sm:h-[5px] sm:w-[88px]" />
+          </div>
+        </div>
       </div>
-    </a>
+
+      <div className="absolute -left-[14px] top-[23%] z-20 aspect-[0.52] min-w-[78px] w-[26%] max-w-[150px] rounded-[28px] bg-[#171716] p-[5px] shadow-[0_22px_40px_rgba(23,23,22,0.23)] ring-1 ring-inset ring-[#4a4944] sm:left-0 sm:top-[22%] sm:aspect-[0.47] sm:w-[24%] sm:min-w-[108px] sm:rounded-[32px] sm:p-[6px] md:top-[35%] md:w-[20%] xl:top-[35%] xl:w-[19%]">
+        <span
+          aria-hidden="true"
+          className="absolute -right-[2px] top-[29%] z-20 h-[24px] w-[3px] rounded-r-sm bg-[#5b5953]"
+        />
+        <div className="relative h-full w-full overflow-hidden rounded-[23px] bg-porcelain ring-1 ring-inset ring-black/10 sm:rounded-[27px]">
+          <ScreenAccents />
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-[7px] z-20 h-[7px] w-[31%] -translate-x-1/2 rounded-full bg-[#171716]"
+          />
+          <div className="absolute left-[5%] top-1/2 z-10 w-[90%] -translate-y-1/2">
+            <p className="m-0 font-sans text-[clamp(10px,3vw,15px)] font-bold leading-[1.03] tracking-[-0.045em] text-charcoal">
+              <span className="block whitespace-nowrap">WE CREATE</span>
+              <span className="mt-[0.18em] block text-muted">MOBILE</span>
+              <span className="block text-muted">APPS</span>
+            </p>
+            <span className="mt-2 block h-[3px] w-[34px] bg-orange-primary" />
+          </div>
+        </div>
+      </div>
+
+      <figcaption className="sr-only">
+        A desktop display reads “We create websites”; a smartphone in front
+        reads “We create mobile apps”.
+      </figcaption>
+    </figure>
   )
 }
 
 export default function Hero() {
   return (
     <section
-      className="relative overflow-hidden"
-      style={{ backgroundColor: "#F8F7F2" }}
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden bg-white"
     >
-      {/* ── MOBILE LAYOUT (< lg) ── */}
-      <div className="lg:hidden pt-20 pb-8">
-        {/* 2×2 photo collage — leads on mobile, mirrors the desktop right column */}
-        <div className="px-4 mb-7 animate-[fadeIn_0.5s_ease_both]">
+      <div className="mx-auto flex w-full max-w-none flex-col overflow-hidden bg-white">
+        <div className="flex flex-1 flex-col items-start gap-2 px-6 pb-4 pt-24 sm:px-10 md:px-12 xl:grid xl:grid-cols-[1.05fr_0.95fr] xl:gap-0 xl:pb-6 xl:pt-[clamp(88px,12vh,112px)] lg:px-[5.5%]">
           <div
-            className="grid grid-cols-2 grid-rows-2 gap-[2px] rounded-xl overflow-hidden shadow-sm aspect-square"
-            style={{ backgroundColor: "#171716" }}
+            className="relative z-10 max-w-[520px] animate-[fadeSlideIn_0.6s_ease_both] xl:pt-[clamp(44px,6vh,56px)]"
+            style={{ animationDelay: "0.1s" }}
           >
-            {panels.map((panel) => (
-              <PhotoPanel key={panel.num} panel={panel} />
-            ))}
-          </div>
-        </div>
-
-        <div className="px-6 pb-6 animate-[fadeSlideIn_0.6s_ease_both]">
-          <div className="flex items-center justify-center gap-2.5 mb-4">
-            <div className="w-5 h-px bg-[#68655E] flex-shrink-0" />
-            <span
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "9px",
-                fontWeight: 500,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: "#68655E",
-              }}
+            <h1
+              id="hero-heading"
+              className="mb-6 text-[clamp(40px,5.1vw,68px)] font-medium leading-[1.04] tracking-[-0.035em] text-[#292824]"
             >
-              STRATNOVO / TECHNOLOGY & VENTURES
-            </span>
-          </div>
-
-          <h1
-            className="font-normal mb-4"
-            style={{
-              fontFamily: "'Instrument Serif', Georgia, serif",
-              fontSize: "clamp(34px, 10.8vw, 50px)",
-              lineHeight: 1.05,
-              letterSpacing: "-0.025em",
-              color: "#171716",
-              textAlign: "center",
-              textWrap: "balance",
-            }}
-          >
-            We build what
-            <br />
-            moves businesses
-            <br />
-            <em className="italic">
-              <Highlight>forward.</Highlight>
-            </em>
-          </h1>
-
-          <p
-            className="mb-7"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "15px",
-              lineHeight: 1.7,
-              fontWeight: 300,
-              color: "#68655E",
-            }}
-          >
-            We build <Highlight>digital products</Highlight>, software systems,
-            growth experiences, <Highlight>learning platforms</Highlight>, and
-            property solutions for people and businesses ready to move forward.
-          </p>
-
-          <div className="flex flex-col gap-3">
+              Your next stage
+              <br />
+              of growth starts
+              <br />
+              here.
+            </h1>
+            <p className="max-w-[430px] text-base leading-[1.7] text-[#55534e] sm:text-lg">
+              We help businesses and institutions solve meaningful challenges,
+              seize new opportunities and move forward through technology.
+            </p>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 no-underline transition-all duration-200 active:scale-[0.99]"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "13px",
-                fontWeight: 500,
-                padding: "14px 28px",
-                backgroundColor: "#171716",
-                color: "#F8F7F2",
-              }}
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-orange-primary px-5 py-3 font-sans text-sm font-semibold text-charcoal no-underline shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ee4d16] hover:shadow-[0_6px_16px_rgba(255,90,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2"
             >
-              Start a conversation →
+              Contact Us
             </a>
-            <a
-              href="#work"
-              className="no-underline text-center py-1.5 transition-opacity hover:opacity-60"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "13px",
-                fontWeight: 400,
-                color: "var(--color-orange-primary)",
-              }}
-            >
-              Explore our work
-            </a>
+          </div>
+
+          <div className="mt-2 w-full animate-[fadeIn_0.6s_ease_both] motion-reduce:animate-none xl:mt-0">
+            <DeviceArtwork />
           </div>
         </div>
       </div>
-
-      {/* ── DESKTOP SPLIT LAYOUT (lg:) ── */}
-      <div
-        className="hidden lg:grid lg:grid-cols-[44fr_56fr] xl:grid-cols-[41fr_59fr] items-start"
-        style={{
-          marginTop: "72px", // navbar height
-          paddingTop: "28px", // comfortable, refined gap from navbar
-          paddingBottom: "36px", // comfortable gap to below section
-        }}
-      >
-        {/* Left Column: Focused text layout with tightened horizontal gap */}
-        <div
-          className="flex flex-col justify-start pl-8 lg:pl-12 xl:pl-16 pr-3 lg:pr-5 pt-3 xl:pt-5"
-          style={{
-            animation: "fadeSlideIn 0.6s ease both",
-            animationDelay: "0.1s",
-          }}
-        >
-          {/* Eyebrow - positioned with tight, elegant distance from navbar */}
-          <div className="flex items-center gap-3 mb-5 xl:mb-6">
-            <div className="w-6 h-px bg-[#68655E] flex-shrink-0" />
-            <span
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "10px",
-                fontWeight: 500,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: "#68655E",
-              }}
-            >
-              STRATNOVO / TECHNOLOGY & VENTURES
-            </span>
-          </div>
-
-          {/* Headline - 3 lines with refined scale */}
-          <h1
-            className="font-normal mb-6 xl:mb-7"
-            style={{
-              fontFamily: "'Instrument Serif', Georgia, serif",
-              fontSize: "clamp(44px, 4.8vw, 70px)",
-              lineHeight: 1.05,
-              letterSpacing: "-0.025em",
-              color: "#171716",
-            }}
-          >
-            We build what
-            <br />
-            moves businesses
-            <br />
-            <em className="italic">
-              <Highlight>forward.</Highlight>
-            </em>
-          </h1>
-
-          {/* Supporting paragraph - broader natural width closing empty space */}
-          <p
-            className="mb-8 xl:mb-9"
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "16px",
-              lineHeight: 1.7,
-              fontWeight: 300,
-              color: "#68655E",
-              maxWidth: "520px",
-            }}
-          >
-            We build <Highlight>digital products</Highlight>, software systems,
-            growth experiences, <Highlight>learning platforms</Highlight>, and
-            property solutions for people and businesses ready to move forward.
-          </p>
-
-          {/* Dual CTAs */}
-          <div className="flex items-center gap-6 flex-wrap">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 no-underline transition-all duration-200 hover:shadow-md cursor-pointer"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "13px",
-                fontWeight: 500,
-                padding: "14px 28px",
-                backgroundColor: "#171716",
-                color: "#F8F7F2",
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor =
-                  "#2C2B28"
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLAnchorElement).style.backgroundColor =
-                  "#171716"
-              }}
-            >
-              Start a conversation →
-            </a>
-            <a
-              href="#work"
-              className="no-underline transition-opacity duration-150 hover:opacity-60 cursor-pointer"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "13px",
-                fontWeight: 400,
-                color: "var(--color-orange-primary)",
-              }}
-            >
-              Explore our work
-            </a>
-          </div>
-        </div>
-
-        {/* Right Column: Expanded 2×2 Photo Grid pulled bigger */}
-        <div className="pr-6 lg:pr-10 xl:pr-14 pl-1 lg:pl-3">
-          <div
-            className="grid grid-cols-2 grid-rows-2 gap-[2px] rounded-xl overflow-hidden shadow-md"
-            style={{
-              backgroundColor: "#171716",
-              height: "clamp(560px, 78vh, 680px)",
-              animation: "fadeIn 0.5s ease both",
-              animationDelay: "0.2s",
-            }}
-          >
-            <PhotoPanel panel={panels[0]} />
-            <PhotoPanel panel={panels[1]} />
-            <PhotoPanel panel={panels[2]} />
-            <PhotoPanel panel={panels[3]} />
-          </div>
-        </div>
-      </div>
+      <PoweredBy />
     </section>
   )
 }

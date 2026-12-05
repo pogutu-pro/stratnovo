@@ -19,7 +19,7 @@ const links = [
   },
   {
     label: "Properties",
-    href: "#properties",
+    href: "#products",
   },
   {
     label: "Contact",
